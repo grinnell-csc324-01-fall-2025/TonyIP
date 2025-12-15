@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Pytest
+.pytest_cache/
+
+# macOS
+.DS_Store
+
+# Environment variables
+.env
+
+# Images (optional: only ignore if test images are large or private)
+# images/

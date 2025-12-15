@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Handwriting Calculator</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 720px;
+      margin: 40px auto;
+      background: #ffffff;
+      padding: 24px 28px;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 1.8rem;
+      text-align: center;
+    }
+    .mode-switch {
+      display: flex;
+      gap: 16px;
+      margin: 16px 0;
+      justify-content: center;
+    }
+    .card {
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+    }
+    input[type="text"] {
+      width: 100%;
+      font-size: 1rem;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+    input[type="file"] {
+      margin-top: 4px;
+    }
+    button {
+      margin-top: 16px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      background: #2563eb;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #ecfdf3;
+      color: #166534;
+    }
+    .error {
+      margin-top: 20px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #fef2f2;
+      color: #b91c1c;
+    }
+    .meta {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: #555;
+    }
+    .mode-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Handwriting Calculator</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+      <div class="mode-switch">
+        <label>
+          <input type="radio" name="mode" value="text" checked>
+          Text mode
+        </label>
+        <label>
+          <input type="radio" name="mode" value="image">
+          Handwriting mode
+        </label>
+      </div>
+
+      <div class="card" id="text-card">
+        <div class="mode-title">Text mode</div>
+        <label for="expression">Enter expression:</label>
+        <input
+          type="text"
+          id="expression"
+          name="expression"
+          placeholder="e.g. 2^3 + sin(pi/2) - log2(8)"
+          value="{{ input_expr or '' }}"
+        >
+        <div class="meta">
+          Supported: +, -, *, /, ^, parentheses, pi, e, sin, cos, tan, sqrt, exp, log, log10, log2, log3, log(x, base) and more.
+        </div>
+      </div>
+
+      <div class="card" id="image-card">
+        <div class="mode-title">Handwriting mode</div>
+        <label for="image">Upload an image of handwritten math:</label>
+        <input type="file" id="image" name="image" accept="image/*">
+        <div class="meta">
+          The server will send this image to Mathpix, recognize the math,
+          convert it to a safe expression, and evaluate it.
+        </div>
+      </div>
+
+      <button type="submit">Calculate</button>
+    </form>
+
+    {% if recognized_expr %}
+      <div class="meta">
+        Recognized expression: <code>{{ recognized_expr }}</code>
+      </div>
+    {% endif %}
+
+    {% if result is not none %}
+      <div class="result">
+        <strong>Result:</strong> {{ result }}
+      </div>
+    {% endif %}
+
+    {% if error %}
+      <div class="error">
+        <strong>Error:</strong> {{ error }}
+      </div>
+    {% endif %}
+  </div>
+
+  <script>
+    // Small JS to visually indicate which card is active
+    const textRadio = document.querySelector('input[value="text"]');
+    const imageRadio = document.querySelector('input[value="image"]');
+    const textCard = document.getElementById('text-card');
+    const imageCard = document.getElementById('image-card');
+
+    function updateMode() {
+      if (textRadio.checked) {
+        textCard.style.opacity = '1';
+        textCard.style.borderColor = '#2563eb';
+        imageCard.style.opacity = '0.6';
+        imageCard.style.borderColor = '#ddd';
+      } else {
+        imageCard.style.opacity = '1';
+        imageCard.style.borderColor = '#2563eb';
+        textCard.style.opacity = '0.6';
+        textCard.style.borderColor = '#ddd';
+      }
+    }
+
+    textRadio.addEventListener('change', updateMode);
+    imageRadio.addEventListener('change', updateMode);
+    updateMode();
+  </script>
+</body>
+</html>
