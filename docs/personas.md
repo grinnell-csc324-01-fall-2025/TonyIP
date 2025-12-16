@@ -1,0 +1,5 @@
+1
+Henry is a 19-year-old mathematics major who frequently solves complex equations for homework and exams. Henry prefers writing math by hand because it feels more natural and helps with understanding, but finds typing these expressions into calculators tedious and error-prone. Small syntax mistakes often make Henry to re-enter expressions multiple times. Henry needs a calculator that can understand handwritten math directly and display the interpreted expression clearly to ensure correctness.
+
+2
+Zhichen is a senior physics major who uses math regularly but does not feel confident with calculator syntax. He often struggles with entering fractions and logarithms correctly and worries about getting wrong answers due to input errors. He values simplicity and clarity and would benefit from a calculator that accepts handwritten input and provides transparent feedback before showing results.
